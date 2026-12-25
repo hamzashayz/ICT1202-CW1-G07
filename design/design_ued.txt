@@ -1,0 +1,24 @@
+DESIGN USED
+
+DESIGN APPROACH;
+The program is designed top-down, in the order of the IPO table: read the input, validate it, process it, then output the result. It uses only the structures taught on the course: sequence, selection (if / else if / else) and input and output.
+
+DESIGN STEPS;
+1. Input zone: display the zone menu and read the destination zone code into zone (printf, scanf).
+2. Validate zone: if zone is not 1, 2, 3 or 4, print an error naming the destination zone code and stop. No receipt (if / else, return).
+3. Input student ID: read the student ID answer into student_id (printf, scanf).
+4. Validate student ID: if student_id is not 1 or 0, print an error naming the student ID input and stop. No receipt (if / else, return).
+5. Select fare: set fare and zone_name from the zone code (if / else if chain).
+6. Calculate: discount = fare * DISCOUNT_PERCENT / 100 if student_id is 1, otherwise 0. Then amount_payable = fare - discount.
+7. Output: print the receipt showing the zone, original fare, discount and amount payable in UGX (printf).
+
+DESIGN CHOICES;
+-Validate before calculating: each input is checked straight after it is read, so no calculation or receipt happens with bad data.
+-Stop on the first error: the program ends with an error message as soon as one input is invalid.
+-A chain of if / else if selects the fare, because there are only four fixed zones and each has one fare.
+-Named constants for the fares and the discount rate, so the rules in the requirements map directly to the code.
+-Whole-number (int) arithmetic throughout.
+-Clear messages: every error names the wrong input so the user knows what to correct.
+
+LINK TO OTHER DOCUMENTS;
+The inputs, process steps and outputs follow the IPO table. The fares and decision rules follow the requirements. The same design is later shown in the pseudocode and the flowchart.
